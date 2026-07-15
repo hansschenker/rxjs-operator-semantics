@@ -1,0 +1,49 @@
+[
+  {
+    "operator": "map",
+    "coordinates": [1],
+    "actions": {
+      "1": "transform every incoming value"
+    }
+  },
+  {
+    "operator": "filter",
+    "coordinates": [2],
+    "actions": {
+      "2": "select which incoming values continue"
+    }
+  },
+  {
+    "operator": "scan",
+    "coordinates": [1, 3, 4, 7],
+    "actions": {
+      "1": "transform incoming values into successive states",
+      "3": "remember the current accumulated state",
+      "4": "combine every incoming value with the current state",
+      "7": "process state changes in incoming-value order"
+    }
+  },
+  {
+    "operator": "windowTime",
+    "coordinates": [1, 3, 5, 6, 7, 12],
+    "actions": {
+      "1": "transform the outer structure",
+      "3": "remember active windows",
+      "5": "group values into windows",
+      "6": "schedule window boundaries",
+      "7": "preserve value ordering",
+      "12": "manage window lifecycles"
+    }
+  },
+  {
+    "operator": "switchMap",
+    "coordinates": [1, 2, 3, 4, 12],
+    "actions": {
+      "1": "transform every incoming value into a value-producing process",
+      "2": "select only the newest process",
+      "3": "remember the currently active process",
+      "4": "combine the outer dataflow with values from the newest process",
+      "12": "manage the creation, replacement, cancellation, and teardown of those processes"
+    }
+  }
+]
